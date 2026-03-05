@@ -8,13 +8,30 @@
   </head>
   <body>
     <main class="card">
-      <p class="eyebrow">My First Project</p>
+      <div class="top-row">
+        <p class="eyebrow">My First Project</p>
+        <button id="theme-btn" class="secondary" type="button" aria-pressed="false">
+          Dark mode
+        </button>
+      </div>
       <h1>Hello, I built this.</h1>
       <p class="copy">
         This page is a simple starter project using HTML, CSS, and JavaScript.
       </p>
+      <section class="panel">
+        <h2>Live Clock</h2>
+        <p id="clock" class="clock" aria-live="polite"></p>
+      </section>
       <button id="hello-btn" type="button">Click me</button>
       <p id="message" aria-live="polite"></p>
+      <section class="panel">
+        <h2>Mini To-Do List</h2>
+        <form id="todo-form" class="todo-form">
+          <input id="todo-input" type="text" placeholder="Add a task..." required />
+          <button type="submit">Add</button>
+        </form>
+        <ul id="todo-list" class="todo-list"></ul>
+      </section>
     </main>
 
     <script src="./script.js"></script>

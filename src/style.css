@@ -6,6 +6,24 @@
   --muted: #5b6473;
   --accent: #0f766e;
   --accent-hover: #0b5f59;
+  --secondary-bg: #e7ecf4;
+  --secondary-text: #1f2937;
+  --secondary-hover: #d8e0ea;
+  --border: #d7dce5;
+}
+
+body.theme-dark {
+  --bg-start: #0f172a;
+  --bg-end: #1e293b;
+  --card: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #34d399;
+  --accent-hover: #10b981;
+  --secondary-bg: #374151;
+  --secondary-text: #f3f4f6;
+  --secondary-hover: #4b5563;
+  --border: #374151;
 }
 
 * {
@@ -33,6 +51,13 @@ body {
   animation: enter 500ms ease forwards;
 }
 
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
 .eyebrow {
   margin: 0 0 0.5rem;
   font-size: 0.85rem;
@@ -50,6 +75,24 @@ h1 {
 .copy {
   color: var(--muted);
   margin: 0.85rem 0 1.5rem;
+}
+
+.panel {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.panel h2 {
+  margin: 0 0 0.7rem;
+  font-size: 1rem;
+}
+
+.clock {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
 }
 
 button {
@@ -71,10 +114,64 @@ button:active {
   transform: translateY(1px);
 }
 
+button.secondary {
+  background: var(--secondary-bg);
+  color: var(--secondary-text);
+}
+
+button.secondary:hover {
+  background: var(--secondary-hover);
+}
+
 #message {
   min-height: 1.5rem;
   margin: 1rem 0 0;
   font-weight: 600;
+}
+
+.todo-form {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.todo-form input {
+  flex: 1;
+  min-width: 220px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 0.8rem;
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+}
+
+.todo-list {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+}
+
+.todo-item.done .todo-text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.todo-actions {
+  display: flex;
+  gap: 0.4rem;
 }
 
 @keyframes enter {
